@@ -861,7 +861,7 @@ p {
 }
 
 .page-hero {
-  padding-block: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(1.5rem, 3vw, 3rem) 0;
   background: radial-gradient(ellipse at 20% 0, var(--tint), transparent 70%);
 }
 .page-hero p {
@@ -1592,9 +1592,6 @@ textarea:user-invalid {
 }
 
 /* Soci directory and profiles */
-.soci-hero {
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
-}
 .soci-hero h1 {
   margin-block-end: 0.25em;
 }
