@@ -1061,7 +1061,7 @@ p {
 .support-panel {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
   border: 1px solid var(--line-soft);
   border-radius: 1.75rem;
   padding: clamp(1.5rem, 5vw, 4rem);
@@ -1079,30 +1079,38 @@ p {
 .support-panel p {
   color: var(--muted);
 }
-.support-actions {
-  display: grid;
-  gap: 1rem;
-  align-self: center;
-}
 .support-transfer {
-  margin-block: 1rem;
-  padding: 1rem;
-  border-inline-start: 0.25rem solid var(--red);
+  margin-block: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-inline-start: 0.3rem solid var(--red);
+  border-radius: 0.5rem;
   background: var(--surface);
 }
-.support-actions h4,
-.support-transfer p {
+.support-transfer dl {
   margin: 0;
 }
-.support-transfer span {
-  display: block;
-  color: var(--ink);
+.support-transfer dt {
+  margin-block-start: 0.75rem;
+  color: var(--muted);
+}
+.support-transfer dd {
+  margin: 0;
+}
+.support-iban {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   user-select: all;
 }
+.support-panel h3 {
+  font-size: 1.125rem;
+  margin-block: 0 0.35rem;
+}
 .support-donation {
+  grid-column: 1 / -1;
   border-block-start: 1px solid var(--line-soft);
-  padding-block-start: 1rem;
+  padding-block-start: 1.25rem;
 }
 
 .map-layout {

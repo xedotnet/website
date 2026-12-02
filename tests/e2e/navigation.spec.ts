@@ -97,11 +97,20 @@ test.describe('i collegamenti PayPal funzionano senza JavaScript', () => {
       await expect(actions.getByRole('button')).toHaveCount(0);
       await expect(actions.getByRole('link')).toHaveCount(2);
       const membership = actions.getByRole('region', { name: 'Diventa socio' });
-      await expect(membership.getByRole('heading', { level: 4 })).toHaveText([
+      await expect(membership.getByRole('heading', { level: 3 })).toHaveText([
         'Con bonifico',
-        'Con PayPal',
+        'In alternativa, con PayPal',
       ]);
       const iban = membership.getByText('IT47 E084 5236 1800 0000 0109 908');
+      await expect(membership.getByRole('definition')).toHaveText([
+        'IT47 E084 5236 1800 0000 0109 908',
+        'Associazione XeDotNet',
+      ]);
+      await expect(
+        actions
+          .getByRole('region', { name: 'Donazione libera' })
+          .getByRole('link'),
+      ).toHaveAccessibleName(/Fai una donazione su PayPal/u);
       await expect(iban).toBeVisible();
       const bounds = await iban.boundingBox();
       expect(bounds!.x).toBeGreaterThanOrEqual(0);
