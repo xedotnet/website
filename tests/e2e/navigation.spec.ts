@@ -105,7 +105,7 @@ test.describe('i collegamenti PayPal funzionano senza JavaScript', () => {
       });
 
       for (const [label, buttonId] of [
-        ['Diventa socio su PayPal', 'UGBFVE3T96F2Y'],
+        ['Diventa socio con PayPal', 'UGBFVE3T96F2Y'],
         ['Fai una donazione su PayPal', '5ADXWWH82ZSBY'],
       ]) {
         const link = actions.getByRole('link', { name: label }),
