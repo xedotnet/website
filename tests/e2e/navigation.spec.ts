@@ -96,7 +96,40 @@ test.describe('i collegamenti PayPal funzionano senza JavaScript', () => {
       const actions = page.locator('.support-actions');
       await expect(actions.getByRole('button')).toHaveCount(0);
       await expect(actions.getByRole('link')).toHaveCount(2);
-      await expect(actions).toContainText('IT47 E084 5236 1800 0000 0109 908');
+      const membership = actions.getByRole('region', { name: 'Diventa socio' });
+      await expect(membership.getByRole('heading', { level: 3 })).toHaveText([
+        'Con bonifico',
+        'In alternativa, con PayPal',
+      ]);
+      const iban = membership.getByText('IT47 E084 5236 1800 0000 0109 908');
+      await expect(membership.getByRole('definition')).toHaveText([
+        'IT47 E084 5236 1800 0000 0109 908',
+        'Associazione XeDotNet',
+      ]);
+      await expect(
+        actions
+          .getByRole('region', { name: 'Donazione libera' })
+          .getByRole('link'),
+      ).toHaveAccessibleName(/Fai una donazione su PayPal/u);
+      await expect(
+        page.locator('meta[name="format-detection"]'),
+      ).toHaveAttribute('content', 'telephone=no');
+      await expect(iban.locator('a')).toHaveCount(0);
+      await expect(iban).toHaveCSS('font-weight', '700');
+      await expect(iban).toBeVisible();
+      const bounds = await iban.boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(
+        page.viewportSize()!.width,
+      );
+      expect(
+        await iban.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth,
+        ),
+      ).toBe(true);
+      await expect(membership.getByRole('link')).toHaveAccessibleName(
+        /Versa la quota con PayPal/u,
+      );
       await context.route('https://www.paypal.com/**', async (route) => {
         await route.fulfill({
           contentType: 'text/html',
@@ -105,7 +138,7 @@ test.describe('i collegamenti PayPal funzionano senza JavaScript', () => {
       });
 
       for (const [label, buttonId] of [
-        ['Diventa socio su PayPal', 'UGBFVE3T96F2Y'],
+        ['Versa la quota con PayPal', 'UGBFVE3T96F2Y'],
         ['Fai una donazione su PayPal', '5ADXWWH82ZSBY'],
       ]) {
         const link = actions.getByRole('link', { name: label }),

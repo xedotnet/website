@@ -60,6 +60,7 @@ const defaultImage = socialCardPath('xe', defaultCard),
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f8f9" />
     {(import.meta.env.PUBLIC_NOINDEX || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <slot name="head" />
     <ThemeScript />
     <link rel="preload" as="font" type="font/woff2" href={atkinsonRegularWoff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={manropeBoldWoff2} crossorigin />
