@@ -111,6 +111,11 @@ test.describe('i collegamenti PayPal funzionano senza JavaScript', () => {
           .getByRole('region', { name: 'Donazione libera' })
           .getByRole('link'),
       ).toHaveAccessibleName(/Fai una donazione su PayPal/u);
+      await expect(
+        page.locator('meta[name="format-detection"]'),
+      ).toHaveAttribute('content', 'telephone=no');
+      await expect(iban.locator('a')).toHaveCount(0);
+      await expect(iban).toHaveCSS('font-weight', '700');
       await expect(iban).toBeVisible();
       const bounds = await iban.boundingBox();
       expect(bounds!.x).toBeGreaterThanOrEqual(0);

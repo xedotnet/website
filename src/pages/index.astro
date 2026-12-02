@@ -24,6 +24,7 @@ const events = (await getCollection('events', ({ data }) => !data.draft)).sort(s
 ---
 
 <BaseLayout title={site.data.name} description={site.data.description}>
+  <meta slot="head" name="format-detection" content="telephone=no" />
   <section class="hero">
     <div class="shell hero-grid">
       <div class="hero-intro">

@@ -12,6 +12,7 @@ const [page] = await getCollection('pages', ({ id }) => id === 'chi-siamo'),
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
+  <meta slot="head" name="format-detection" content="telephone=no" />
   <header class="page-hero"><div class="shell"><p class="breadcrumbs"><a href={withBase('/')}>Home</a> / Chi siamo</p><h1>Chi siamo</h1><p>{page.data.description}</p></div></header>
   <section class="section shell detail-grid">
     <article class="prose about-prose"><Content /></article>
