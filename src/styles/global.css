@@ -1367,9 +1367,11 @@ textarea:user-invalid {
   padding: 0;
   list-style: none;
 }
-.footer-rss-link {
-  display: inline-flex;
+.inline-list a {
+  display: flex;
   align-items: center;
+}
+.footer-rss-link {
   gap: 0.35rem;
 }
 .footer-rss-link svg {
