@@ -1,5 +1,5 @@
 ---
-title: "XE a cena insieme: cosa vorresti dai prossimi incontri?"
+title: "XE a cena insieme: ora che puoi chiedere all’AI, cosa vorresti chiedere a XE?"
 description: "XE: una community al tempo dell’AI. A cena, tra soci e non soci, ci chiediamo cosa valga la pena imparare insieme e come vorremmo farlo nei prossimi incontri."
 date: 2027-01-29
 eventType: Cena
@@ -12,12 +12,12 @@ sourceUrl: https://www.xedotnet.org/eventi/xe-a-cena-insieme/
 draft: false
 ---
 
-Venerdì **29 gennaio 2027 alle 20:00** ci troviamo a cena all’**Albera di Zeus**, in via Terraglio 249 a Preganziol (TV), per una serata informale aperta a soci e non soci. [Sito del locale](https://alberadizeus.it/) · [Indicazioni su Google Maps](https://maps.app.goo.gl/VjU9bSr68vnPRcND9)
+Hai chiesto a un’AI come risolvere un problema. Ti ha suggerito un pezzo di codice, citato una best practice e spiegato perché quel framework farebbe al caso tuo. Il codice gira. Poi ti viene una domanda da fare a chi quel framework lo usa da due anni: «Lo sceglieresti di nuovo?»
 
-Il tema della cena è **“XE: una community al tempo dell’AI”**. Oggi puoi chiedere a un assistente AI come usare un framework e avere in pochi secondi un esempio di codice che sembra seguire tutte le best practice. A prima vista sembra che basti fare la domanda giusta. Ma come capisci se quel consiglio ha senso nel progetto su cui stai lavorando? E quando ti aiuterebbe discuterne con qualcuno che ha affrontato lo stesso problema?
+Venerdì **29 gennaio 2027 alle 20:00** ci troviamo a cena all’**Albera di Zeus**, a Preganziol, per parlare di questo: **che cosa cerchi oggi in una community di sviluppatori?** Tra un piatto e l’altro, raccontaci cosa ti farebbe dire «a questa serata XE ci voglio essere». Magari è sentire qualcuno raccontare una scelta tecnica che oggi farebbe diversamente. Magari è sederti accanto a un altro dev e provare insieme a risolvere un problema che al lavoro ti porti dietro da settimane.
 
-Tra un piatto e l’altro, vorremmo capire **cosa ti aspetti oggi da XE**. Quali argomenti vorresti ancora sentire raccontare da chi ci lavora ogni giorno? Su cosa ti piacerebbe invece sporcarti le mani insieme ad altri dev? Ci interessa sia il parere di chi frequenta XE da anni sia quello di chi si siede con noi per la prima volta.
+Un’idea la portiamo anche noi: un Coding Gym in cui ogni coppia affronta lo stesso esercizio con l’aiuto dell’AI. Alla fine confrontiamo le soluzioni e ci raccontiamo le scelte fatte. Anche con lo stesso modello, saremmo arrivati allo stesso risultato?
 
-Anche noi porteremo un’idea. In un prossimo Coding Gym potremmo affrontare lo stesso esercizio in coppia con l’aiuto dell’AI, poi confrontare le soluzioni. Quale modello abbiamo scelto? Quali istruzioni gli abbiamo dato? In quale punto abbiamo deciso di riscrivere il codice, e perché?
+È uno spunto per un prossimo incontro. **Il 29, invece, ci sediamo a tavola e scegliamo insieme da dove partire.** Che tu sia socio, venga a tutti gli eventi o stia pensando di passare per la prima volta, ci piacerebbe sentire la tua.
 
-Ti piacerebbe provare? Hai in mente tutt’altro? A cena raccoglieremo esperienze, proposte e feedback per decidere insieme da dove partire.
+Via Terraglio 249, Preganziol (TV) · [Sito del locale](https://alberadizeus.it/) · [Indicazioni su Google Maps](https://maps.app.goo.gl/VjU9bSr68vnPRcND9)
