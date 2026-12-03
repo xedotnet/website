@@ -9,7 +9,7 @@ venue:
 registration:
   label: Prenota il tuo posto su Eventbrite
 sourceUrl: https://www.xedotnet.org/eventi/xe-a-cena-insieme/
-draft: true
+draft: false
 ---
 
 Venerdì **29 gennaio 2027 alle 20:00** ci troviamo a cena all’**Albera di Zeus**, in via Terraglio 249 a Preganziol (TV), per una serata informale aperta a soci e non soci. [Sito del locale](https://alberadizeus.it/) · [Indicazioni su Google Maps](https://maps.app.goo.gl/VjU9bSr68vnPRcND9)
