@@ -17,6 +17,7 @@ interface RegisteredTool {
 async function mockWebMcp(page: Page) {
   await page.addInitScript(() => {
     const tools: unknown[] = [],
+      readiness: Promise<unknown>[] = [],
       context = {
         registerTool(tool: unknown, { signal }: { signal: AbortSignal }) {
           tools.push(tool);
@@ -26,8 +27,12 @@ async function mockWebMcp(page: Page) {
           });
           return Promise.resolve();
         },
+        waitForToolsUntil(promise: Promise<unknown>) {
+          readiness.push(promise);
+        },
       };
     Object.defineProperty(window, 'webMcpTools', { value: tools });
+    Object.defineProperty(window, 'webMcpReadiness', { value: readiness });
     Object.defineProperty(Document.prototype, 'modelContext', {
       configurable: true,
       get: () => context,
@@ -603,6 +608,21 @@ test('profiles and materials are available sitewide without navigation', async (
     const names = await toolNames(page);
     expect(new Set(names).size).toBe(names.length);
   }
+});
+
+test('tool readiness is signalled to agents', async ({ page }) => {
+  await mockWebMcp(page);
+  await page.goto('/');
+  await waitForTool(page, 'get_member');
+  const readiness = await page.evaluate(async () => {
+    const promises = (
+      window as unknown as { webMcpReadiness: Promise<unknown>[] }
+    ).webMcpReadiness;
+    const settled = await Promise.all(promises);
+    return { count: promises.length, settled: settled.length };
+  });
+  expect(readiness.count).toBeGreaterThan(0);
+  expect(readiness.settled).toBe(readiness.count);
 });
 
 test('metadata distinguishes queries, navigation and preparation', async ({
