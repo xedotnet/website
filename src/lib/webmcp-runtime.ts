@@ -89,26 +89,39 @@ function safeTool(tool: WebMCP.ModelContextTool): WebMCP.ModelContextTool {
   };
 }
 
+/** Report metadata only: arguments and form values may contain personal data. */
+function warnRegistration(tool: WebMCP.ModelContextTool, error: unknown): void {
+  // oxlint-disable-next-line no-console -- Registration failures must be diagnosable.
+  console.warn(
+    '[WebMCP]',
+    tool.name,
+    error instanceof Error ? error.name : 'RegistrationError',
+  );
+}
+
 export function registerWebMcpTools(tools: WebMCP.ModelContextTool[]): void {
   const context = document.modelContext;
   if (!context?.registerTool) return;
   const registerTool = context.registerTool.bind(context);
+  const waitForToolsUntil = context.waitForToolsUntil?.bind(context);
   let controller: AbortController | undefined;
   function register() {
     if (controller && !controller.signal.aborted) return;
     controller = new AbortController();
     const { signal } = controller;
-    for (const tool of tools) {
-      void registerTool(safeTool(tool), { signal }).catch((error: unknown) => {
-        if (signal.aborted) return;
-        // Report metadata only: arguments and form values may contain personal data.
-        // oxlint-disable-next-line no-console -- Registration failures must be diagnosable.
-        console.warn(
-          '[WebMCP]',
-          tool.name,
-          error instanceof Error ? error.name : 'RegistrationError',
-        );
-      });
+    const registrations = tools.map(async (tool) => {
+      try {
+        await registerTool(safeTool(tool), { signal });
+      } catch (error) {
+        // A failed registration must not stop the remaining tools.
+        if (!signal.aborted) warnRegistration(tool, error);
+      }
+    });
+    // Chrome 160: agents wait for this promise before reading the tool list.
+    try {
+      waitForToolsUntil?.(Promise.allSettled(registrations));
+    } catch {
+      // The document may not be fully active; agents read the tools directly.
     }
   }
   register();
