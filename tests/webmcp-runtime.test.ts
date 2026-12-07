@@ -21,9 +21,12 @@ describe('WebMCP execution and lifecycle', () => {
         return Promise.resolve();
       },
     );
+    const waitForToolsUntil = vi.fn();
     vi.stubGlobal('window', window);
-    vi.stubGlobal('document', { modelContext: { registerTool } });
-    return { window, active, registerTool };
+    vi.stubGlobal('document', {
+      modelContext: { registerTool, waitForToolsUntil },
+    });
+    return { window, active, registerTool, waitForToolsUntil };
   }
 
   it('returns actionable errors and preserves native cancellation', async () => {
@@ -97,6 +100,43 @@ describe('WebMCP execution and lifecycle', () => {
       ?.execute({}, { signal: new AbortController().signal });
     expect(JSON.stringify(result).length).toBeLessThanOrEqual(1500);
     expect(result).toMatchObject({ retryable: false });
+  });
+
+  it('signals tool readiness to agents', async () => {
+    const { active, waitForToolsUntil } = setup();
+    registerWebMcpTools([
+      { name: 'test', description: 'Prova', execute: () => 'ok' },
+    ]);
+    expect(waitForToolsUntil).toHaveBeenCalledTimes(1);
+    const readiness = waitForToolsUntil.mock.calls[0]?.[0] as Promise<unknown>;
+    expect(active.size).toBe(1);
+    await expect(readiness).resolves.toEqual([
+      { status: 'fulfilled', value: undefined },
+    ]);
+  });
+
+  it('keeps registering other tools when one fails synchronously', async () => {
+    const { active, registerTool, waitForToolsUntil } = setup();
+    const warning = vi
+      .spyOn(console, 'warn')
+      .mockImplementation(() => undefined);
+    registerTool.mockImplementationOnce(() => {
+      throw new DOMException('Nome duplicato', 'InvalidStateError');
+    });
+    registerWebMcpTools([
+      { name: 'broken', description: 'Prova', execute: () => 'ok' },
+      { name: 'working', description: 'Prova', execute: () => 'ok' },
+    ]);
+    expect(active.has('broken')).toBe(false);
+    expect(active.has('working')).toBe(true);
+    expect(warning).toHaveBeenCalledWith(
+      '[WebMCP]',
+      'broken',
+      'InvalidStateError',
+    );
+    const readiness = waitForToolsUntil.mock.calls[0]?.[0] as Promise<unknown>;
+    await expect(readiness).resolves.toHaveLength(2);
+    warning.mockRestore();
   });
 
   it('reports registration errors without arguments or personal data', async () => {
