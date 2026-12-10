@@ -17,7 +17,7 @@ draft: false
 
 Hai chiesto a un’AI come risolvere un problema. Ti ha suggerito un pezzo di codice, citato una best practice e spiegato perché quel framework farebbe al caso tuo. Il codice gira. Poi ti viene una domanda da fare a chi quel framework lo usa da due anni: «Lo sceglieresti di nuovo?»
 
-Venerdì **29 gennaio 2027 alle 20:00** ci troviamo a cena all’**Albera di Zeus**, a Preganziol, per parlare di questo: **che cosa cerchi oggi in una community di sviluppatori?** Tra un piatto e l’altro, raccontaci cosa ti farebbe dire «a questa serata XE ci voglio essere». Magari è sentire qualcuno raccontare una scelta tecnica che oggi farebbe diversamente. Magari è sederti accanto a un altro dev e provare insieme a risolvere un problema che al lavoro ti porti dietro da settimane.
+Venerdì **29 gennaio 2027 alle 19:30** ci troviamo a cena all’**Albera di Zeus**, a Preganziol, per parlare di questo: **che cosa cerchi oggi in una community di sviluppatori?** Tra un piatto e l’altro, raccontaci cosa ti farebbe dire «a questa serata XE ci voglio essere». Magari è sentire qualcuno raccontare una scelta tecnica che oggi farebbe diversamente. Magari è sederti accanto a un altro dev e provare insieme a risolvere un problema che al lavoro ti porti dietro da settimane.
 
 Un’idea la portiamo anche noi: un Coding Gym in cui ogni coppia affronta lo stesso esercizio con l’aiuto dell’AI. Alla fine confrontiamo le soluzioni e ci raccontiamo le scelte fatte. Anche con lo stesso modello, saremmo arrivati allo stesso risultato?
 
