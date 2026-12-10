@@ -7,7 +7,10 @@ venue:
   name: Albera di Zeus
   url: https://maps.app.goo.gl/VjU9bSr68vnPRcND9
 registration:
-  label: Prenota il tuo posto su Eventbrite
+  startDate: 2026-12-10
+  endDate: 2027-01-23
+  url: https://www.eventbrite.com/e/biglietti-xe-a-cena-insieme-gennaio-2027-2006367852256
+  label: Iscriviti all’evento
 sourceUrl: https://www.xedotnet.org/eventi/xe-a-cena-insieme/
 draft: false
 ---
