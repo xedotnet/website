@@ -4,6 +4,12 @@ Tools register on the browser document through `document.modelContext`. The site
 also works without WebMCP; no MCP server, client credentials, or compatibility
 library is required. Website tool descriptions and responses remain Italian.
 
+Registration is asynchronous. Each registration group hands its pending
+`registerTool()` promises to `document.modelContext.waitForToolsUntil()` when
+the browser supports it (Chrome 160 and later), so agents wait for the tool list
+instead of reading it while it is still empty. Older browsers ignore the call
+and read the tools directly.
+
 ## Availability
 
 - Every page: `list_events`, `get_event`, `open_event`, `search_event_materials`,
