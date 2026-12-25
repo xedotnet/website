@@ -49,7 +49,7 @@
     "cheerio": "^1.2.0",
     "lefthook": "^2.3.3",
     "lighthouse": "^13.9.1",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "remark-parse": "^11.0.0",
     "satori": "^0.67.1",
