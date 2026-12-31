@@ -33,6 +33,32 @@ in the Back/Forward cache was not established. Manual inspection of
 A temporary mutation of page-fitting logic caused pagination coverage to fail;
 the original code was restored before final verification.
 
+### Protocol follow-up (December 6, 2026)
+
+Chrome 160 added `document.modelContext.waitForToolsUntil()`, which tells agents
+to wait while a page is still registering its tools. The registration helper now
+passes the pending `registerTool()` promises to that method when the browser
+supports it, and it isolates synchronous registration failures so that one
+broken tool cannot stop the others. The signal is optional: browsers without
+the method keep reading the tools directly.
+
+| Check | Recorded result |
+| --- | --- |
+| `npm test` | 223 tests passed across 25 files |
+| `npm run lint` | No errors; existing nonblocking warnings remain |
+| `npm run format:check` | Passed |
+| `npm run check` | 0 errors, 0 warnings, 0 hints |
+| `npm run build` | No Astro/TypeScript diagnostics; 188 documents generated |
+| `npm run check:build` | 188 documents verified at the root |
+| Full Chromium Playwright suite | 70 passed; 4 skipped as expected |
+| Site, accessibility, and contact tests on mobile | 33 passed |
+
+The local Chromium is 159.0.8154.6, so `waitForToolsUntil()` itself cannot run
+locally; the readiness signal is covered by the mocked browser context in the
+unit and browser tests, and the native tests confirm that older browsers ignore
+the call. Native verification of the Chrome 160 behavior requires a Chromium
+build that ships the method.
+
 ## Model evaluation protocol
 
 ### Evaluation review follow-up (October 11, 2026)
