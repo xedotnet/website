@@ -9,6 +9,10 @@ updates:
       timezone: 'Europe/Rome'
     cooldown:
       default-days: 3
+    groups:
+      fontsource:
+        patterns:
+          - '@fontsource/*'
     commit-message:
       prefix: 'chore'
       prefix-development: 'chore'

@@ -21,7 +21,7 @@ export interface SocialCard {
 
 const logo = readFileSync('public/images/xe-logo-original.png'),
   font = readFileSync(
-    'node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff',
+    'node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2',
   ),
   template = readFileSync('src/lib/social-card.ts'),
   logoData = `data:image/png;base64,${logo.toString('base64')}`;

@@ -2,9 +2,18 @@ import { describe, expect, it } from 'vitest';
 import {
   cardDate,
   cardTitle,
+  defaultCard,
+  renderSocialCard,
   socialCardAlt,
   socialCardPath,
 } from '../src/lib/social-card';
+
+const CARD_WIDTH = 1200;
+const CARD_HEIGHT = 630;
+const PNG_SIGNATURE = '89504e470d0a1a0a';
+const PNG_SIGNATURE_LENGTH = 8;
+const PNG_WIDTH_OFFSET = 16;
+const PNG_HEIGHT_OFFSET = 20;
 
 describe('social cards', () => {
   it('formats Italian dates and ranges', () => {
@@ -43,5 +52,24 @@ describe('social cards', () => {
     expect(socialCardPath('evento', card)).not.toBe(
       socialCardPath('evento', { ...card, cancelled: true }),
     );
+  });
+
+  it('renders 1200x630 PNG social cards using the bundled WOFF2 font', async () => {
+    const cards = [
+      defaultCard,
+      {
+        title: 'Comunità & tecnologia: novità',
+        date: '22 maggio 2026',
+        cancelled: true,
+      },
+    ];
+    for (const card of cards) {
+      const png = Buffer.from(await renderSocialCard(card));
+      expect(png.subarray(0, PNG_SIGNATURE_LENGTH).toString('hex')).toBe(
+        PNG_SIGNATURE,
+      );
+      expect(png.readUInt32BE(PNG_WIDTH_OFFSET)).toBe(CARD_WIDTH);
+      expect(png.readUInt32BE(PNG_HEIGHT_OFFSET)).toBe(CARD_HEIGHT);
+    }
   });
 });
